@@ -1,0 +1,20 @@
+# 用户数据 / 构建产物
+data/*
+!data/.gitkeep
+_backup_*/
+_dist/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+unins000.dat
+unins000.exe
+
+# 本机运行时会写出，不纳入版本管理
+data/plugins/
+data/browser/
+
+# 体积较大的第三方二进制（用 python tools/setup_runtime.py 获取，或下载 Release 的便携包）
+bin/
+runtime/

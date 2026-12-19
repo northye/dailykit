@@ -1,0 +1,72 @@
+/* ================= 计算器 / 函数图像 ================= */
+.calc-layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:16px;align-items:start;}
+@media (max-width:1120px){.calc-layout{grid-template-columns:1fr;}}
+.calc-display{min-height:88px;display:flex;align-items:center;justify-content:flex-end;padding:12px 18px;
+  border-radius:12px;background:color-mix(in srgb,var(--text) 4%,transparent);overflow-x:auto;
+  font-size:1.9rem;line-height:1.5;}
+.calc-ph{font-size:.8rem;color:var(--faint);font-family:var(--font);}
+.calc-result{font-family:var(--mono);font-size:1.1rem;text-align:right;padding:8px 6px;color:var(--dim);min-height:36px;}
+.calc-result.ok{color:var(--text);}
+.calc-result b{color:var(--accent);font-weight:700;}
+.calc-result.err{color:var(--danger);font-size:.82rem;}
+.calc-result .calc-err{color:var(--danger);}
+.calc-input{margin-top:4px;font-family:var(--mono);font-size:.95rem;letter-spacing:.02em;}
+.calc-keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px;}
+.ck{padding:13px 0;border-radius:10px;border:1px solid var(--border);
+  background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text);font:inherit;
+  font-size:.95rem;cursor:pointer;transition:all .12s var(--ease);}
+.ck:hover{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:color-mix(in srgb,var(--accent) 40%,transparent);}
+.ck:active{transform:scale(.96);}
+.calc-side{display:flex;flex-direction:column;gap:14px;}
+.calc-history{max-height:250px;overflow:auto;display:flex;flex-direction:column;gap:6px;}
+.hist-item{padding:8px 10px;border-radius:9px;background:color-mix(in srgb,var(--text) 4%,transparent);
+  cursor:pointer;transition:background .15s var(--ease);}
+.hist-item:hover{background:color-mix(in srgb,var(--accent) 14%,transparent);}
+.hist-item .he{font-size:.78rem;font-family:var(--mono);color:var(--text);word-break:break-all;}
+.hist-item .hv{font-size:.72rem;color:var(--dim);font-family:var(--mono);margin-top:2px;}
+
+/* 数学排版：分数线是横杠 */
+.mx-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;
+  margin:0 .2em;line-height:1.3;}
+.mx-frac .mx-num{display:block;padding:0 .32em;}
+.mx-frac .mx-den{display:block;padding:0 .32em;border-top:1.7px solid currentColor;}
+.mx-pow{display:inline-block;}
+.mx-exp{font-size:.66em;vertical-align:super;line-height:0;}
+.mx-sqrt{display:inline-flex;align-items:flex-start;margin:0 .12em;}
+.mx-sqrt .mx-r{font-size:1.08em;line-height:1.2;}
+.mx-sqrt .mx-rad{border-top:1.7px solid currentColor;padding:0 .24em;}
+.mx-op{opacity:.9;padding:0 .04em;}
+.mx-p{opacity:.8;}
+.mx-fn{font-style:italic;}
+.mx-imp{display:inline-block;width:.14em;}
+.mx-v{font-style:italic;}
+.mx-diff{font-size:.9em;}
+
+/* 函数图像 */
+.graph-layout{display:grid;grid-template-columns:316px minmax(0,1fr);gap:16px;align-items:start;}
+@media (max-width:1120px){.graph-layout{grid-template-columns:1fr;}}
+.graph-stage{height:min(70vh,640px);background:color-mix(in srgb,var(--text) 3%,transparent);
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+#graphCanvas{display:block;cursor:grab;touch-action:none;}
+#graphCanvas:active{cursor:grabbing;}
+.g-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;}
+.g-row .col{width:26px;height:26px;border:none;background:none;padding:0;cursor:pointer;flex:none;}
+.g-row .col::-webkit-color-swatch{border-radius:7px;border:1px solid var(--border);}
+.g-row input[type=text]{flex:1;min-width:0;font-family:var(--mono);font-size:.78rem;}
+.g-row .del{border:none;background:transparent;color:var(--faint);cursor:pointer;flex:none;font-size:.95rem;}
+.g-row .del:hover{color:var(--danger);}
+
+/* 联立方程：大括号 */
+.mx-sys{display:inline-flex;align-items:center;gap:.1em;vertical-align:middle;}
+.mx-brace{font-family:Georgia,'Times New Roman',serif;line-height:.8;transform:scaleX(.72);
+  transform-origin:right center;opacity:.9;font-weight:300;}
+.mx-sys-body{display:flex;flex-direction:column;gap:.12em;align-items:flex-start;}
+.mx-sys-row{display:block;line-height:1.6;white-space:nowrap;}
+
+/* 多行输入 */
+textarea.calc-input{margin-top:6px;font-family:var(--mono);font-size:.92rem;resize:vertical;
+  min-height:56px;line-height:1.5;width:100%;}
+.hist-item .he{white-space:pre-wrap;}
+
+
+.mx-sys-body{gap:0;}.mx-sys-row{line-height:1.35;}

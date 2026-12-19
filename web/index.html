@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="midnight" data-nav="side">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日常工坊 · DailyKit</title>
+<link rel="stylesheet" href="/web/style.css">
+<link rel="stylesheet" href="/web/extra.css">
+<link rel="stylesheet" href="/web/panels.css">
+<link rel="stylesheet" href="/web/paint.css">
+<link rel="stylesheet" href="/web/calc.css">
+<link rel="stylesheet" href="/web/flow.css">
+<link rel="stylesheet" href="/web/notes.css">
+</head>
+<body>
+<div id="bg-image"></div>
+<div id="bg-layer"></div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" id="brandLogo" title="点头像换图片 / 动图">◈</div>
+      <div class="brand-text"><b>日常工坊</b><span>DailyKit</span></div>
+    </div>
+    <nav id="nav"></nav>
+    <div id="miniCal" class="mini-cal"></div>
+    <div class="side-foot">
+      <button class="btn sm ghost" id="quickTheme">◐ 换肤</button>
+      <div class="ver" id="verTag" title="查看版本日志">v1.0.0 · 本机运行</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">视频工坊</h1>
+        <p id="pageSub">导入视频，调音量、剪两段、在任意一帧插入片段</p>
+      </div>
+      <div class="top-right">
+        <div class="mood" id="mood" title="今天心情怎么样？">
+          <span class="mood-emoji" id="moodEmoji">🙂</span>
+          <b class="mood-val" id="moodVal">—</b>
+          <div class="mood-slider">
+            <div class="mood-panel">
+              <div class="mt"><span>今天心情</span><span>0 — 10</span></div>
+              <input type="range" id="moodRange" min="0" max="10" step="1" value="5">
+              <div class="ml"><span>😖</span><b id="moodText">拖动滑块</b><span>🤩</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="top-actions" id="topActions"></div>
+      </div>
+    </header>
+    <section class="view" id="view"></section>
+  </main>
+</div>
+<div class="toasts" id="toasts"></div>
+<div id="modalRoot"></div>
+<style id="user-css"></style>
+<script src="/web/app.js"></script>
+<script src="/web/views2.js"></script>
+<script src="/web/data.js"></script>
+<script src="/web/timeline.js"></script>
+<script src="/web/painter.js"></script>
+<script src="/web/import.js"></script>
+<script src="/web/mathx.js"></script>
+<script src="/web/calc.js"></script>
+<script src="/web/flow.js"></script>
+<script src="/web/notes.js"></script>
+<script src="/web/lucky.js"></script>
+<script src="/web/version.js"></script>
+<script src="/web/plugins.js"></script>
+<script src="/web/blockworker.js"></script>
+<script src="/web/blockcaps.js"></script>
+<script src="/web/blocks.js"></script>
+<script src="/web/personal.js"></script>
+</body>
+</html>
